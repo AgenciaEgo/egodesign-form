@@ -721,6 +721,12 @@ export default class EgoForm implements EgoFormInterface {
                         :
                         mainClass.filterNumber({ value: element.value });
                 });
+
+                if (element.value) {
+                    element.value = (thousandsSep) ?
+                        mainClass.filterFormattedQuantity({ num: element.value, thousands: thousandsSep, decimals: decimalsSep, decimalSteps: parseInt(decimals) })
+                        : mainClass.filterNumber({ value: element.value });
+                }
             });
 
         // Filter money input
@@ -749,6 +755,16 @@ export default class EgoForm implements EgoFormInterface {
                         decimalSteps: parseInt(decimals)
                     });
                 });
+
+                if (element.value) {
+                    element.value = mainClass.filterMoneyAmount({
+                        num: element.value,
+                        currency,
+                        thousands: thousandsSep,
+                        decimals: decimalsSep,
+                        decimalSteps: parseInt(decimals)
+                    });
+                }
             });
 
         // Filter phone input
@@ -760,6 +776,10 @@ export default class EgoForm implements EgoFormInterface {
                 element.addEventListener('paste', () => {
                     element.value = this.filterPhoneNumber({ number: element.value });
                 });
+
+                if (element.value) {
+                    element.value = this.filterPhoneNumber({ number: element.value });
+                }
             });
 
         this.form.querySelectorAll<HTMLElement>('.form__toggle-password-visibility')
